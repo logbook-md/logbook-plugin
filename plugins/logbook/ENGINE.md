@@ -51,7 +51,7 @@ disagrees with 200 existing documents is worse than no contract.
 
 Two things it defers to in turn:
 
-- **OKF semantics** — `/logbook:okf`, this plugin's own skill (`skills/okf/SKILL.md`).
+- **OKF semantics** — `/logbook:okf`, a skill of its own.
   It carries OKF v0.2: reserved files, the open type vocabulary, provenance
   (`generated` vs `verified`, ISO 8601 with an explicit UTC offset), `sources`, and
   what the server's `okf` diagnostics mean. Read it instead of re-deriving the spec

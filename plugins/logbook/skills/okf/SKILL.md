@@ -92,7 +92,7 @@ behalf. Provenance you did not observe is not provenance — leave the key out.
 
 Standard markdown links. OKF accepts both the root-absolute form (`/folder/x.md`,
 its recommendation) and the relative form (`./x.md`); **this vault uses relative
-links only** (`ENGINE.md` says why). A link to a missing target is not malformed
+links only** ([`ENGINE.md`](../../ENGINE.md) says why). A link to a missing target is not malformed
 in OKF — it may be knowledge not yet written — but the server's `audit` still
 reports it, because in this vault it is usually a typo. A `references/` folder
 conventionally mirrors external material and code (§6.3).

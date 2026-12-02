@@ -6,7 +6,7 @@ description: Write one immutable per-invocation work-log note (entries/YYYY-MM-D
 # logbook · entry
 
 Deliberately **self-contained**: unlike the synthesis and authoring skills, this
-one does not read the plugin root's `ENGINE.md` first. It fires after every commit, and
+one does not read [`ENGINE.md`](../../ENGINE.md) first. It fires after every commit, and
 capture is write-only — everything it needs is below. Read the engine only when
 something here is ambiguous.
 

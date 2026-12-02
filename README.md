@@ -84,3 +84,26 @@ Invoked as `/logbook:<skill>`:
 
 `ENGINE.md` and `AUTHORING.md` at the plugin root are the specs the skills share. The vault's
 own `wiki/CLAUDE.md` outranks both.
+
+## The same skills from the MCP server
+
+The vault's MCP server also serves these skills itself, through Skills over MCP (the MCP
+extension `io.modelcontextprotocol/skills`, SEP-2640). An agent that connects to the server
+and supports the extension finds them without installing this plugin, and they update with
+the server: Claude Code from 2.1.331 offers them as `/<server>:<skill>`, a claude.ai connector
+as `claude_ai_<connector>:<skill>`.
+
+The server carries a generated copy, written by `scripts/mcp-skills.sh`: each skill with its own
+copy of the `ENGINE.md`/`AUTHORING.md` it links to under `references/`, since a skill served over
+MCP reads nothing outside its folder, and with `/logbook:<skill>` written as "the `<skill>`
+skill". After changing a skill, regenerate that copy in a checkout of the server beside this
+one, and commit it there:
+
+```sh
+bash scripts/mcp-skills.sh ../logbook-server/crates/logmd-mcp/skills
+```
+
+This plugin keeps its own skills, because Skills over MCP does not reach everywhere yet (cloud
+sessions, `claude -p` and the Agent SDK go without), and its hook names them. So the server it
+registers would not offer the same skills twice, its `.mcp.json` sends `X-Logbook-Skills: off`,
+and the server lists no skills on that connection.

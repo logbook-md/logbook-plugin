@@ -7,8 +7,7 @@ description: Execute what a note in the Logbook vault asks for — a feature rev
 
 Deliberately **self-contained**, like `/logbook:entry` and `/logbook:task`: the
 job is to do what someone else wrote down, and everything needed to do that is
-below. Read the plugin root's `ENGINE.md` (two directories above this SKILL.md)
-only when something here is ambiguous.
+below. Read [`ENGINE.md`](../../ENGINE.md) only when something here is ambiguous.
 
 **A note can be a job.** Templates stamp out notes that say *review this
 feature*, *build this one*, *review that PR* — the instructions, the parameters

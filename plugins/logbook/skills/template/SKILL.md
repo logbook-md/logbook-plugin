@@ -5,9 +5,8 @@ description: Design and write a template (a document skeleton under <folder>/.ok
 
 # logbook · template
 
-Deliberately **self-contained**, like `/logbook:entry` and `/logbook:task`. Read the
-plugin root's `ENGINE.md` (two directories above this SKILL.md) only when something
-here is ambiguous.
+Deliberately **self-contained**, like `/logbook:entry` and `/logbook:task`. Read
+[`ENGINE.md`](../../ENGINE.md) only when something here is ambiguous.
 
 **A template is a decision made once so it does not have to be made every time.**
 It fixes what a kind of note records, in what order, with which frontmatter. A good

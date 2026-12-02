@@ -5,8 +5,7 @@ description: Answer a question from the Logbook wiki without re-deriving it from
 
 # logbook · query
 
-**First read `ENGINE.md` at the plugin root** — two directories above this
-SKILL.md, `${CLAUDE_PLUGIN_ROOT}/ENGINE.md` (the shared engine: where the
+**First read [`ENGINE.md`](../../ENGINE.md)** (the shared engine: where the
 contract lives, which MCP tools to use, the layers, the link rule). Then read the
 vault's own `wiki/CLAUDE.md`. Then run this workflow.
 
