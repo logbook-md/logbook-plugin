@@ -5,10 +5,9 @@ description: Trace a process through the real code and write it up as a flow doc
 
 # logbook · walkthrough
 
-**Read three files first, in this order**: `ENGINE.md` at the plugin root (two
-directories above this SKILL.md, `${CLAUDE_PLUGIN_ROOT}/ENGINE.md` — the layers, the MCP tools,
+**Read three files first, in this order**: [`ENGINE.md`](../../ENGINE.md) (the layers, the MCP tools,
 the link rule), the vault's own `wiki/CLAUDE.md` (the per-vault contract — it
-outranks everything), and `AUTHORING.md` beside the engine (the evidence rule, the
+outranks everything), and [`AUTHORING.md`](../../AUTHORING.md) (the evidence rule, the
 four channels, the frontmatter and the closing loop). Then run this workflow.
 
 **A walkthrough answers one question: how does this process actually execute?**

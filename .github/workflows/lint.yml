@@ -1,6 +1,6 @@
 # Static checks only: the manifests parse, their versions agree, the skills carry
-# their frontmatter, and the hook is valid shell that fires on exactly the commands
-# its fixtures say. Nothing here talks to a vault.
+# their frontmatter and survive being served over MCP, and the hook is valid shell
+# that fires on exactly the commands its fixtures say. Nothing here talks to a vault.
 #
 # Each loop fails on its own command, never `a && b`: under `bash -e` a failure on
 # the left of `&&` is ignored, so only the last file's result would count.
@@ -39,7 +39,7 @@ jobs:
 
       - name: shellcheck + bash -n
         run: |
-          for f in plugins/*/hooks/*.sh tests/*.sh; do
+          for f in plugins/*/hooks/*.sh scripts/*.sh tests/*.sh; do
             bash -n "$f" || exit 1
             shellcheck "$f" || exit 1
             echo "ok  $f"
@@ -50,3 +50,6 @@ jobs:
 
       - name: hook fixtures
         run: bash tests/hook.sh
+
+      - name: skills as the MCP server serves them
+        run: bash tests/mcp-skills.sh
