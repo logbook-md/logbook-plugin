@@ -6,6 +6,7 @@
       "headers": {
         "CF-Access-Client-Id": "${LOGBOOK_CF_ACCESS_CLIENT_ID:-}",
         "CF-Access-Client-Secret": "${LOGBOOK_CF_ACCESS_CLIENT_SECRET:-}",
+        "X-Logbook-Token": "${LOGBOOK_TOKEN:-}",
         "X-Logbook-Skills": "off"
       }
     }
