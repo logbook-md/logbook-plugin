@@ -29,6 +29,18 @@ The two Access variables may be left unset for a server that is not behind Acces
 `LOGBOOK_MCP_URL` the server fails to connect and every skill stops and says so — none of them
 writes anywhere else.
 
+### A server with accounts
+
+A Logbook service with accounts signs each person in through Cloudflare Access with managed
+OAuth, and needs no service token. Set only `LOGBOOK_MCP_URL` and leave the two Access variables
+unset: the first call answers with Access's sign-in, Claude Code opens the browser, and the
+session stays signed in as you. `/mcp` reaches your default vault; another vault you belong to is
+`/v/<slug>/mcp`, which a second entry in `claude mcp add` can point at. A viewer of a vault sees
+only the read tools.
+
+The Access variables stay for automations that cannot open a browser: a service token registered
+on the server (`logmd token register`) is held to one vault and one role.
+
 Updates arrive with `claude plugin marketplace update logbook`. An install from before 0.14
 gets none until it follows [the move from `logmd`](#moving-from-the-logmd-marketplace).
 
