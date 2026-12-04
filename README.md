@@ -14,7 +14,7 @@ claude plugin marketplace add logbook-md/logbook-plugin
 claude plugin install logbook@logbook
 ```
 
-The plugin registers the vault's MCP server itself, as `logbook-mcp`, from three environment
+The plugin registers the vault's MCP server itself, as `logbook-mcp`, from these environment
 variables.
 Set them where Claude Code will see them (a shell profile, or `env` in
 `~/.claude/settings.json`) before starting a session:
@@ -24,22 +24,38 @@ Set them where Claude Code will see them (a shell profile, or `env` in
 | `LOGBOOK_MCP_URL` | The server's MCP endpoint, e.g. `https://logbook.example.com/mcp` |
 | `LOGBOOK_CF_ACCESS_CLIENT_ID` | Cloudflare Access service-token id, when the server sits behind Access |
 | `LOGBOOK_CF_ACCESS_CLIENT_SECRET` | Its secret |
+| `LOGBOOK_TOKEN` | An API token from the server (`lbk_…`), for a server that signs people in itself |
 
-The two Access variables may be left unset for a server that is not behind Access. Without
+The Access variables and `LOGBOOK_TOKEN` may be left unset when the server does not need them. Without
 `LOGBOOK_MCP_URL` the server fails to connect and every skill stops and says so — none of them
 writes anywhere else.
 
 ### A server with accounts
 
-A Logbook service with accounts signs each person in through Cloudflare Access with managed
-OAuth, and needs no service token. Set only `LOGBOOK_MCP_URL` and leave the two Access variables
-unset: the first call answers with Access's sign-in, Claude Code opens the browser, and the
-session stays signed in as you. `/mcp` reaches your default vault; another vault you belong to is
-`/v/<slug>/mcp`, which a second entry in `claude mcp add` can point at. A viewer of a vault sees
-only the read tools.
+A Logbook service with accounts knows who you are in one of two ways.
 
-The Access variables stay for automations that cannot open a browser: a service token registered
-on the server (`logmd token register`) is held to one vault and one role.
+**Behind Cloudflare Access with managed OAuth**, it needs no token. Set only `LOGBOOK_MCP_URL`
+and leave the other variables unset: the first call answers with Access's sign-in, Claude Code
+opens the browser, and the session stays signed in as you.
+
+**Signing people in through its own OpenID provider**, the plugin uses an API token, since such
+a provider usually lets no app register itself and Claude Code would have no client to sign in
+as. Whoever runs the server makes one for you:
+
+```sh
+logmd token create --owner <your-email> --vault <slug> --role editor --name "claude code"
+```
+
+It prints the token once. Set it as `LOGBOOK_TOKEN`; the plugin sends it as `X-Logbook-Token`,
+which leaves `Authorization` to Claude Code. A token acts for you in that one vault, never with
+more than your own role there, until `logmd token revoke` ends it.
+
+Either way `/mcp` reaches your default vault (a token's: its own); another vault you belong to
+is `/v/<slug>/mcp`, which a second entry in `claude mcp add` can point at. A viewer of a vault
+sees only the read tools.
+
+The Access variables stay for automations behind Access that cannot open a browser: a service
+token registered on the server (`logmd token register`) is held to one vault and one role.
 
 Updates arrive with `claude plugin marketplace update logbook`. An install from before 0.14
 gets none until it follows [the move from `logmd`](#moving-from-the-logmd-marketplace).
